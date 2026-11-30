@@ -20,7 +20,7 @@
         <form action="{{ url_for('logout') }}" method="post">
             <button type="submit" class="nav-login">Log out</button>
         </form>
-        {% else %}
+        {% elif not STATIC_SITE %}
         <a href="{{ url_for('login') }}" class="nav-login">Log in</a>
         <a href="{{ url_for('signup') }}" class="button small">Sign up</a>
         {% endif %}

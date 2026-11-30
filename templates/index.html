@@ -27,7 +27,7 @@
                 </div>
 
                 <div class="hero-actions">
-                    <a href="{{ item_url(featured, '#write-review') }}" class="button">Write a review</a>
+                    {% if not STATIC_SITE %}<a href="{{ item_url(featured, '#write-review') }}" class="button">Write a review</a>{% endif %}
                     <a href="{{ item_url(featured) }}" class="button ghost">View details</a>
                 </div>
             </div>

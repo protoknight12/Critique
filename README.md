@@ -13,6 +13,16 @@ python app.py
 
 Open <http://localhost:5500>.
 
+## GitHub Pages (read-only preview)
+
+GitHub Pages only serves static files, so `freeze.py` renders every page (home, browse, item pages) to HTML.
+Logging in, reviews, bookmarks and likes are hidden there because they need the Flask server.
+
+- One-time: repo **Settings > Pages > Source: GitHub Actions**.
+- Every push to `master` runs the tests and deploys via `.github/workflows/pages.yml`
+  (or run it by hand from the Actions tab).
+- Local build: `python freeze.py _site /Critique`.
+
 ## Project layout
 
 | Path | What it is |
@@ -22,6 +32,7 @@ Open <http://localhost:5500>.
 | `schema.sql` | PostgreSQL schema + demo data: catalogue, reviews, bookmarks, lists, follows, search, recommendation functions |
 | `templates/` | Jinja templates: `base.html`, `index.html`, `signup.html`, `login.html` |
 | `static/style.css` | All styles |
+| `freeze.py` | Builds the static GitHub Pages copy |
 | `test_app.py` | Self-check: `python test_app.py` prints `ok` |
 
 ## What works
