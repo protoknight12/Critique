@@ -47,6 +47,10 @@ no avatar circles, no coloured dot after the logo, no em-dash marketing copy.
   `.form-error`, `.sr-only`.
 - Breakpoints: 900px (hide nav links + search, stack hero) and 480px (phones).
 
+## Workflow (user's standing instruction)
+After every change: run `python test_app.py`, commit, push the working branch, open a PR to `master` and merge it
+without asking. The merge deploys GitHub Pages automatically.
+
 ## Running and checking
 - `python app.py` → http://localhost:5500 (preview config `critique` in `.claude/launch.json`).
 - `python test_app.py` → prints `ok` (also builds the static site into a temp dir).
