@@ -81,6 +81,8 @@ assert admin.post("/reviews/1/delete").status_code == 302
 assert b"devastatingly honest" not in admin.get("/movies/3").data
 assert signup("admin@example.com", "longenough").status_code == 400  # email taken
 
+assert b"menu-toggle" in client.get("/").data and b"demo-auth.js" not in client.get("/").data
+
 # --- static GitHub Pages build (separate process: STATIC_SITE is read at import time)
 import subprocess, sys, tempfile
 from pathlib import Path
@@ -88,7 +90,11 @@ with tempfile.TemporaryDirectory() as tmp:
     subprocess.run([sys.executable, "freeze.py", tmp, "/Critique"], check=True, capture_output=True)
     page = (Path(tmp) / "movies/1/index.html").read_text(encoding="utf-8")
     assert "Dune: Part Two" in page and 'href="/Critique/static/style.css"' in page
-    assert "/review" not in page and "Log in" not in page  # write forms and login hidden
+    assert "/review" not in page and "/bookmark" not in page  # server write forms hidden
+    assert 'data-auth="out"' in page and "demo-auth.js" in page  # browser-side login instead
+    login_page = (Path(tmp) / "login/index.html").read_text(encoding="utf-8")
+    assert 'data-demo-auth="login"' in login_page and 'action="#"' in login_page
+    assert (Path(tmp) / "signup/index.html").exists()
     assert (Path(tmp) / "music/year/index.html").exists()
 
 print("ok")

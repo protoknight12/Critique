@@ -137,10 +137,33 @@ button.nav-login {
     outline-offset: -1px;
 }
 
-.nav-actions {
+.nav-actions,
+.nav-actions > span:not([hidden]) {
     display: flex;
     align-items: center;
     gap: 18px;
+}
+
+/* Desktop: the menu wrapper doesn't affect layout; links and search sit in the header row. */
+.nav-menu {
+    display: contents;
+}
+
+.menu-toggle {
+    display: none;
+    padding: 6px 10px;
+    background: none;
+    border: 1px solid var(--ink);
+    border-radius: 3px;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.menu-toggle[aria-expanded="true"] {
+    background: var(--ink);
+    color: var(--paper);
 }
 
 /* ---------- Buttons ---------- */
@@ -483,12 +506,56 @@ footer {
     color: var(--accent);
 }
 
+.demo-note {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 900px) {
-    .nav-links,
-    .search {
+    /* Mobile header: logo, account buttons, Menu. Menu opens links + search as a full-width panel. */
+    .navbar {
+        flex-wrap: wrap;
+        gap: 12px 16px;
+    }
+
+    .logo {
+        margin-right: auto;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-menu {
         display: none;
+        order: 1;
+        flex-basis: 100%;
+        flex-direction: column;
+        gap: 14px;
+        padding-top: 12px;
+        border-top: 1px solid var(--rule);
+    }
+
+    .nav-menu.open {
+        display: flex;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .nav-links a {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--rule);
+        font-size: 16px;
+    }
+
+    .search {
+        max-width: none;
     }
 
     .hero {
@@ -516,6 +583,18 @@ footer {
 
     .nav-text {
         display: none;
+    }
+
+    .nav-user {
+        max-width: 96px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .nav-actions,
+    .nav-actions > span:not([hidden]) {
+        gap: 12px;
     }
 
     .home {

@@ -19,8 +19,9 @@
             {% if error %}
             <p class="form-error" role="alert">{{ error }}</p>
             {% endif %}
+            {% if STATIC_SITE %}<p class="form-error" role="alert" data-form-error hidden></p>{% endif %}
 
-            <form action="{{ url_for('signup') }}" method="post">
+            <form action="{{ '#' if STATIC_SITE else url_for('signup') }}" method="post"{% if STATIC_SITE %} data-demo-auth="signup"{% endif %}>
                 <div class="form-group">
                     <label for="name">Full name</label>
                     <input
@@ -79,6 +80,9 @@
             </p>
         </section>
 
+        {% if STATIC_SITE %}
+        <p class="demo-note">Demo site: accounts are saved in this browser only.</p>
+        {% endif %}
         <footer>
             <p>© 2026 Critique</p>
         </footer>

@@ -45,7 +45,8 @@
                 <div id="write-review" class="review-form">
                     {% if STATIC_SITE %}
                     <h3>Write a review</h3>
-                    <p class="empty">This is a read-only preview. Rating and reviewing need the full Flask app.</p>
+                    <p class="empty" data-auth="out"><a href="{{ url_for('login') }}">Log in</a> or <a href="{{ url_for('signup') }}">sign up</a> to rate and review.</p>
+                    <p class="empty" data-auth="in" hidden>Posting reviews needs the full Flask app. This GitHub Pages copy is read-only.</p>
                     {% elif session.user %}
                     <h3>{{ "Your review" if my_review else "Write a review" }}</h3>
                     <form action="{{ url_for('write_review', item_id=item.id) }}" method="post">

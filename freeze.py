@@ -1,7 +1,8 @@
 """Build a read-only static copy of the site for GitHub Pages.
 
 Run: python freeze.py [out_dir] [base_path]   e.g. python freeze.py _site /Critique
-Login, reviews, bookmarks and reactions need the Flask server, so they are hidden in this build.
+Sign up / log in run in the browser (static/demo-auth.js, localStorage). Posting reviews, bookmarks
+and reactions need the Flask server, so they are hidden in this build.
 """
 import os
 import shutil
@@ -33,6 +34,8 @@ def save(path, target):
 shutil.rmtree(out, ignore_errors=True)
 shutil.copytree(app.static_folder, out / "static")
 save("/", "index.html")
+save("/login", "login/index.html")
+save("/signup", "signup/index.html")
 for section, item_type in SECTIONS.items():
     for sort in SORTS:
         save(f"/{section}?sort={sort}", f"{section}/index.html" if sort == "rating" else f"{section}/{sort}/index.html")

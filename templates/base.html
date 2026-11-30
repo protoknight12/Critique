@@ -6,7 +6,9 @@
     <title>{% block title %}{% endblock %} | Critique</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
+<body data-home="{{ url_for('index') }}">
     {% block body %}{% endblock %}
+    <script src="{{ url_for('static', filename='site.js') }}"></script>
+    {% if STATIC_SITE %}<script src="{{ url_for('static', filename='demo-auth.js') }}"></script>{% endif %}
 </body>
 </html>
