@@ -21,7 +21,8 @@ This password is public (it's in the repo), so change it in `db.py` before runni
 ## GitHub Pages (read-only preview)
 
 GitHub Pages only serves static files, so `freeze.py` renders every page (home, browse, item pages) to HTML.
-Logging in, reviews, bookmarks and likes are hidden there because they need the Flask server.
+Sign up and log in work there too, but only in the browser: demo accounts are saved in that browser's
+localStorage (the admin login works as well). Posting reviews, bookmarks and likes are hidden because they need the Flask server.
 
 - One-time: repo **Settings > Pages > Source: GitHub Actions**.
 - Every push to `master` runs the tests and deploys via `.github/workflows/pages.yml`

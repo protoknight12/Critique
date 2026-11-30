@@ -22,6 +22,7 @@ Don't wire in Postgres until asked.
   `reviews` (1–5 rating + optional body, one per user per item), `bookmarks`, `review_reactions` (1/-1).
   Ratings/averages are computed from `reviews`, never stored. In memory, item ratings = seed baseline blended with user reviews.
   Items no longer have a `genre` column; it comes from the `item_cards` view. Also adds genres (`item_genres`, position 1 = card genre), `movie/book/album_details` (type-locked via FK on `items(id, type)`), `tracks`, `people`/`credits`, review `contains_spoilers`/comments/reports, bookmark `status`, `lists`, `follows`, `recommendation_dismissals`, `items.search` tsvector. Views `item_cards` (the "<item select>": rating, counts, Bayesian `score`, NULL until rated), `item_stats`, `review_details`. Functions `recommend_items(user, limit, type)` and `similar_items(item, limit)`. Same item ids as db.py. Re-runnable; checked on PostgreSQL 16 (PGlite).
+- `static/site.js` (loaded on every page): mobile **Menu** button. Below 900px `.nav-menu` (links + search) is hidden and the Menu button opens it as a full-width panel; account buttons stay visible in the header.
 - `templates/`: `base.html`, `_nav.html` (shared header), `_macros.html` (`poster`, `card`), `index.html`, `browse.html`, `item.html`, `bookmarks.html`, `signup.html`, `login.html`. Jinja autoescapes all data.
 - Passwords: Werkzeug `generate_password_hash` / `check_password_hash` in `app.py`; `db.py` only stores the hash.
 - Auth: Flask signed-cookie session, `session["user"] = {id, name}` set by `log_in()` (clears session first).
@@ -49,7 +50,7 @@ no avatar circles, no coloured dot after the logo, no em-dash marketing copy.
 ## Running and checking
 - `python app.py` → http://localhost:5500 (preview config `critique` in `.claude/launch.json`).
 - `python test_app.py` → prints `ok` (also builds the static site into a temp dir).
-- GitHub Pages: `freeze.py [out] [base_path]` renders a **read-only** static copy (env `STATIC_SITE=1` hides login, review/bookmark/reaction forms; sort links become `/movies/year/` via the `sort_url()` global, so use it, not `?sort=`). `.github/workflows/pages.yml` runs tests + freeze and deploys on push to `master`. Pages source must be set to "GitHub Actions" in repo settings. New GET pages must be added to `freeze.py`.
+- GitHub Pages: `freeze.py [out] [base_path]` renders a static copy (env `STATIC_SITE=1` hides review/bookmark/reaction forms; sign up / log in / log out run in the browser via `static/demo-auth.js` with localStorage accounts, same rules and same admin login as the Flask app, toggling `[data-auth="in|out"]` elements; sort links become `/movies/year/` via the `sort_url()` global, so use it, not `?sort=`). `.github/workflows/pages.yml` runs tests + freeze and deploys on push to `master`. Pages source must be set to "GitHub Actions" in repo settings. New GET pages must be added to `freeze.py`.
 - PostgreSQL 18 is installed on the user's machine (`C:\Program Files\PostgreSQL\18`, localhost:5432, password auth) but not used yet.
 
 ## Status / TODO
@@ -57,5 +58,6 @@ no avatar circles, no coloured dot after the logo, no em-dash marketing copy.
 - [ ] Search, "See all" for latest reviews, recommendations of any kind.
 - [ ] Recommendations: nothing implemented yet.
 - [ ] Connect PostgreSQL: `psycopg`, run `schema.sql`, implement the `TODO(db)`s in `db.py`.
-- [x] GitHub Pages static preview (read-only).
+- [x] GitHub Pages static preview (browser-only demo login; reviews read-only).
+- [x] Mobile menu button.
 - [ ] Real cover images (posters are gradient + title for now).

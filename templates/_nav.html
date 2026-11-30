@@ -1,28 +1,42 @@
 <header class="navbar">
     <a href="{{ url_for('index') }}" class="logo">Critique</a>
 
-    <nav class="nav-links">
-        <a href="{{ url_for('browse', section='movies') }}">Movies</a>
-        <a href="{{ url_for('browse', section='books') }}">Books</a>
-        <a href="{{ url_for('browse', section='music') }}">Music</a>
-        <a href="{{ url_for('index') }}#reviews">Reviews</a>
-        {% if session.user %}<a href="{{ url_for('bookmarks') }}">Bookmarks</a>{% endif %}
-    </nav>
+    <div class="nav-menu" id="site-menu">
+        <nav class="nav-links">
+            <a href="{{ url_for('browse', section='movies') }}">Movies</a>
+            <a href="{{ url_for('browse', section='books') }}">Books</a>
+            <a href="{{ url_for('browse', section='music') }}">Music</a>
+            <a href="{{ url_for('index') }}#reviews">Reviews</a>
+            {% if session.user %}<a href="{{ url_for('bookmarks') }}">Bookmarks</a>{% endif %}
+        </nav>
 
-    <form class="search" action="#" role="search">
-        <label for="search" class="sr-only">Search</label>
-        <input type="search" id="search" name="q" placeholder="Search titles, artists, authors">
-    </form>
+        <form class="search" action="#" role="search">
+            <label for="search" class="sr-only">Search</label>
+            <input type="search" id="search" name="q" placeholder="Search titles, artists, authors">
+        </form>
+    </div>
 
     <div class="nav-actions">
-        {% if session.user %}
+        {% if STATIC_SITE %}
+        {# GitHub Pages: demo-auth.js shows one of these two depending on the browser-stored login #}
+        <span data-auth="in" hidden>
+            <span class="nav-user" data-user-name></span>
+            <button type="button" class="nav-login" data-logout>Log out</button>
+        </span>
+        <span data-auth="out">
+            <a href="{{ url_for('login') }}" class="nav-login">Log in</a>
+            <a href="{{ url_for('signup') }}" class="button small">Sign up</a>
+        </span>
+        {% elif session.user %}
         <span class="nav-user">{{ session.user.name }}{% if session.user.role == "admin" %} (admin){% endif %}</span>
         <form action="{{ url_for('logout') }}" method="post">
             <button type="submit" class="nav-login">Log out</button>
         </form>
-        {% elif not STATIC_SITE %}
+        {% else %}
         <a href="{{ url_for('login') }}" class="nav-login">Log in</a>
         <a href="{{ url_for('signup') }}" class="button small">Sign up</a>
         {% endif %}
     </div>
+
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-menu">Menu</button>
 </header>
