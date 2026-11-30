@@ -71,6 +71,16 @@ assert other.post("/reviews/4/delete").status_code == 403
 assert client.post("/reviews/4/delete").status_code == 302
 assert b"Changed my mind" not in client.get("/movies/2").data
 
+# --- built-in admin can delete anyone's review, including seeded ones
+admin = app.test_client()
+assert admin.post("/login", data={"email": "admin@example.com", "password": "critique-admin"}).status_code == 302
+assert b"(admin)" in admin.get("/").data
+assert b"Delete review (admin)" in admin.get("/movies/3").data
+assert b"Delete review (admin)" not in client.get("/movies/3").data
+assert admin.post("/reviews/1/delete").status_code == 302
+assert b"devastatingly honest" not in admin.get("/movies/3").data
+assert signup("admin@example.com", "longenough").status_code == 400  # email taken
+
 # --- static GitHub Pages build (separate process: STATIC_SITE is read at import time)
 import subprocess, sys, tempfile
 from pathlib import Path

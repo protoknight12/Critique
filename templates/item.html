@@ -95,6 +95,11 @@
                             <button type="submit" name="value" value="dislike" aria-pressed="{{ 'true' if review.my_reaction == -1 else 'false' }}"
                                 aria-label="Dislike, {{ review.dislikes }} so far">Dislike · {{ review.dislikes }}</button>
                         </form>
+                        {% if session.user and session.user.role == "admin" and review.user_id != session.user.id %}
+                        <form action="{{ url_for('delete_review', review_id=review.id) }}" method="post" class="inline-form">
+                            <button type="submit" class="link-button">Delete review (admin)</button>
+                        </form>
+                        {% endif %}
                         {% endif %}
                     </article>
                     {% else %}

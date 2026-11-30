@@ -16,7 +16,7 @@
 
     <div class="nav-actions">
         {% if session.user %}
-        <span class="nav-user">{{ session.user.name }}</span>
+        <span class="nav-user">{{ session.user.name }}{% if session.user.role == "admin" %} (admin){% endif %}</span>
         <form action="{{ url_for('logout') }}" method="post">
             <button type="submit" class="nav-login">Log out</button>
         </form>

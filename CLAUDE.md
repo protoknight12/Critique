@@ -26,6 +26,8 @@ Don't wire in Postgres until asked.
 - Passwords: Werkzeug `generate_password_hash` / `check_password_hash` in `app.py`; `db.py` only stores the hash.
 - Auth: Flask signed-cookie session, `session["user"] = {id, name}` set by `log_in()` (clears session first).
   Signup logs you in. `POST /logout`. Header shows name + Log out when logged in.
+  Session also holds `role`. Built-in demo admin in `db._users`: `admin@example.com` / `critique-admin` (public repo, so public password).
+  Admin can delete any review ("Delete review (admin)" link on item pages). New signups get role `user`.
   `SECRET_KEY` env var; without it a random key is used (everyone logged out on restart).
 - Rating scale is 1–5 everywhere.
 
