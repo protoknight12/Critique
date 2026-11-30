@@ -46,12 +46,14 @@ no avatar circles, no coloured dot after the logo, no em-dash marketing copy.
 
 ## Running and checking
 - `python app.py` → http://localhost:5500 (preview config `critique` in `.claude/launch.json`).
-- `python test_app.py` → prints `ok`.
+- `python test_app.py` → prints `ok` (also builds the static site into a temp dir).
+- GitHub Pages: `freeze.py [out] [base_path]` renders a **read-only** static copy (env `STATIC_SITE=1` hides login, review/bookmark/reaction forms; sort links become `/movies/year/` via the `sort_url()` global, so use it, not `?sort=`). `.github/workflows/pages.yml` runs tests + freeze and deploys on push to `master`. Pages source must be set to "GitHub Actions" in repo settings. New GET pages must be added to `freeze.py`.
 - PostgreSQL 18 is installed on the user's machine (`C:\Program Files\PostgreSQL\18`, localhost:5432, password auth) but not used yet.
 
 ## Status / TODO
-- [x] Item pages, review form + delete, bookmarks, like/dislike on reviews, browse pages. (Test suite extended but NOT yet run: no Python on the dev machine PATH.)
+- [x] Item pages, review form + delete, bookmarks, like/dislike on reviews, browse pages. 
 - [ ] Search, "See all" for latest reviews, recommendations of any kind.
 - [ ] Recommendations: nothing implemented yet.
 - [ ] Connect PostgreSQL: `psycopg`, run `schema.sql`, implement the `TODO(db)`s in `db.py`.
+- [x] GitHub Pages static preview (read-only).
 - [ ] Real cover images (posters are gradient + title for now).

@@ -22,6 +22,7 @@
                     <span>{{ item.rating_count | compact }} ratings</span>
                 </div>
 
+                {% if not STATIC_SITE %}
                 <div class="hero-actions">
                     <a href="#write-review" class="button">{{ "Edit your review" if my_review else "Write a review" }}</a>
                     <form action="{{ url_for('bookmark', item_id=item.id) }}" method="post">
@@ -31,6 +32,7 @@
                         </button>
                     </form>
                 </div>
+                {% endif %}
             </div>
         </section>
 
@@ -41,7 +43,10 @@
 
             <div class="review-layout">
                 <div id="write-review" class="review-form">
-                    {% if session.user %}
+                    {% if STATIC_SITE %}
+                    <h3>Write a review</h3>
+                    <p class="empty">This is a read-only preview. Rating and reviewing need the full Flask app.</p>
+                    {% elif session.user %}
                     <h3>{{ "Your review" if my_review else "Write a review" }}</h3>
                     <form action="{{ url_for('write_review', item_id=item.id) }}" method="post">
                         <fieldset class="rating-input">
@@ -81,12 +86,16 @@
                             <span>{{ review.created_at | date }}</span>
                         </p>
                         <p class="review-text">{{ review.body }}</p>
+                        {% if STATIC_SITE %}
+                        <p class="meta">Likes · {{ review.likes }} &nbsp; Dislikes · {{ review.dislikes }}</p>
+                        {% else %}
                         <form action="{{ url_for('react', review_id=review.id) }}" method="post" class="reactions">
                             <button type="submit" name="value" value="like" aria-pressed="{{ 'true' if review.my_reaction == 1 else 'false' }}"
                                 aria-label="Like, {{ review.likes }} so far">Like · {{ review.likes }}</button>
                             <button type="submit" name="value" value="dislike" aria-pressed="{{ 'true' if review.my_reaction == -1 else 'false' }}"
                                 aria-label="Dislike, {{ review.dislikes }} so far">Dislike · {{ review.dislikes }}</button>
                         </form>
+                        {% endif %}
                     </article>
                     {% else %}
                     <p class="empty">No written reviews yet. Be the first.</p>

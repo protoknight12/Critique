@@ -71,4 +71,14 @@ assert other.post("/reviews/4/delete").status_code == 403
 assert client.post("/reviews/4/delete").status_code == 302
 assert b"Changed my mind" not in client.get("/movies/2").data
 
+# --- static GitHub Pages build (separate process: STATIC_SITE is read at import time)
+import subprocess, sys, tempfile
+from pathlib import Path
+with tempfile.TemporaryDirectory() as tmp:
+    subprocess.run([sys.executable, "freeze.py", tmp, "/Critique"], check=True, capture_output=True)
+    page = (Path(tmp) / "movies/1/index.html").read_text(encoding="utf-8")
+    assert "Dune: Part Two" in page and 'href="/Critique/static/style.css"' in page
+    assert "/review" not in page and "Log in" not in page  # write forms and login hidden
+    assert (Path(tmp) / "music/year/index.html").exists()
+
 print("ok")

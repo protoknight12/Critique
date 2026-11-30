@@ -20,6 +20,9 @@ SECTION_OF = {t: s for s, t in SECTIONS.items()}
 SECTION_TITLES = {"movies": "Movies", "books": "Books", "music": "Albums"}
 SORTS = {"rating": "Top rated", "year": "Newest", "title": "A to Z"}
 MAX_REVIEW_LENGTH = 5000
+# Read-only static build for GitHub Pages (see freeze.py): templates hide login and write forms.
+app.config["STATIC_SITE"] = os.environ.get("STATIC_SITE") == "1"
+app.jinja_env.globals["STATIC_SITE"] = app.config["STATIC_SITE"]
 
 
 @app.template_filter()
@@ -70,6 +73,17 @@ def item_url(item, anchor=""):
 
 
 app.jinja_env.globals["item_url"] = item_url
+
+
+def sort_url(section, sort):
+    """Browse link for a sort order. The static build has no query strings, so it uses /movies/year/ etc."""
+    if app.config["STATIC_SITE"]:
+        base = url_for("browse", section=section) + "/"
+        return base if sort == "rating" else f"{base}{sort}/"
+    return url_for("browse", section=section, sort=sort)
+
+
+app.jinja_env.globals["sort_url"] = sort_url
 
 
 def safe_next(default):

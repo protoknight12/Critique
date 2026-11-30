@@ -12,7 +12,7 @@
                 <h1 class="page-title">{{ heading }}</h1>
                 <nav class="sorts" aria-label="Sort">
                     {% for key, label in sorts.items() %}
-                    <a href="{{ url_for('browse', section=section, sort=key) }}"{% if key == sort %} aria-current="true"{% endif %}>{{ label }}</a>
+                    <a href="{{ sort_url(section, key) }}"{% if key == sort %} aria-current="true"{% endif %}>{{ label }}</a>
                     {% endfor %}
                 </nav>
             </div>
