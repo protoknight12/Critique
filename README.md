@@ -13,6 +13,11 @@ python app.py
 
 Open <http://localhost:5500>.
 
+### Admin account
+
+Log in with **admin@example.com** / **critique-admin**. The admin can delete anyone's review.
+This password is public (it's in the repo), so change it in `db.py` before running the app anywhere real.
+
 ## GitHub Pages (read-only preview)
 
 GitHub Pages only serves static files, so `freeze.py` renders every page (home, browse, item pages) to HTML.

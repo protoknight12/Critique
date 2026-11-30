@@ -151,7 +151,7 @@ def write_review(item_id):
 @login_required
 def delete_review(review_id):
     review = db.get_review(review_id) or abort(404)
-    if review["user_id"] != session["user"]["id"]:
+    if review["user_id"] != session["user"]["id"] and session["user"].get("role") != "admin":
         abort(403)
     item = db.get_item(review["item_id"])
     db.delete_review(review_id)
@@ -199,7 +199,7 @@ def signup():
 
 def log_in(user):
     session.clear()  # new session on login, so an old session id can't be reused
-    session["user"] = {"id": user["id"], "name": user["name"]}
+    session["user"] = {"id": user["id"], "name": user["name"], "role": user.get("role", "user")}
 
 
 @app.route("/login", methods=["GET", "POST"])

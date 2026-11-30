@@ -59,7 +59,12 @@ _reactions = {}
 _bookmarks = {}
 
 # ponytail: in-memory until PostgreSQL is wired in; signups are lost on restart.
-_users = []
+# Built-in demo admin (role "admin" can delete any review). Log in: admin@example.com / critique-admin
+# The repo is public, so this password is too: change it before running anywhere real.
+_users = [
+    {"id": 1, "name": "Critique Admin", "email": "admin@example.com", "role": "admin",
+     "password_hash": "scrypt:32768:8:1$tZj7yOWyQkW5ZwDj$048fc48de0b6540d9592f31e4b0b4ea02483037d1941bee365b38af31409183d32595666d4c0739f853215089593af8176f1b85b2a92002c21ac85cef2ba00a0"},
+]
 
 # TODO(db): every item query selects ratings computed from reviews:
 #   SELECT i.*, ROUND(AVG(r.rating), 1)::float AS rating, COUNT(r.id) AS rating_count
@@ -209,6 +214,6 @@ def create_user(name, email, password_hash):
     #           and return None on psycopg.errors.UniqueViolation.
     if get_user_by_email(email):
         return None
-    user = {"id": len(_users) + 1, "name": name, "email": email, "password_hash": password_hash}
+    user = {"id": len(_users) + 1, "name": name, "email": email, "role": "user", "password_hash": password_hash}
     _users.append(user)
     return user
